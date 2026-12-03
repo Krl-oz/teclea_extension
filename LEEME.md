@@ -8,7 +8,7 @@ Todo funciona dentro del computador: sin servidores, cuentas, telemetría ni int
 
 ## Cargarla
 1. Abrir `chrome://extensions` (o `edge://extensions`) y activar **Modo de desarrollador**.
-2. **Cargar descomprimida** → elegir esta carpeta (`vista-clara2`).
+2. **Cargar descomprimida** → elegir esta carpeta (la que contiene `manifest.json`). Tutorial paso a paso en `README.md`.
 3. Entrar a falabella.com, paris.cl o ripley.cl: al segundo aparece la invitación
    «¿Le gustaría navegar con mayor comodidad?». En cualquier otro sitio se abre con el ícono de la extensión.
 
