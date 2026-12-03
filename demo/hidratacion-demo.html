@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es-CL">
+<script src="sim.js"></script>
+<script>window.VCSIM.activo = true;</script>
+<script src="../src/util.js"></script>
+<script src="../src/guia-datos.js"></script>
+<script src="../src/tremor.js"></script>
+<script src="../src/base.js"></script>
+<script src="../src/voz.js"></script>
+<script src="../src/ui.js"></script>
+<script src="../src/visual.js"></script>
+<script src="../src/puntero.js"></script>
+<script src="../src/seguridad.js"></script>
+<script src="../src/lectura.js"></script>
+<script src="../src/guia.js"></script>
+<script src="../src/main.js"></script>
+<head>
+<meta charset="utf-8">
+<meta name="vista-clara-demo" content="1">
+<title>Prueba: tienda que borra lo ajeno (React)</title>
+<!-- Prueba de regresión: Vista Clara se carga al inicio (como document_start) y la página imita a React hidratando
+     todo el documento (Next.js App Router, como Paris), que borra lo ajeno dentro de <html> y resetea sus clases.
+     La interfaz de Vista Clara debe seguir visible. Abrir con ?sim&mudo. -->
+<style>.capa { position: fixed; inset: 0; z-index: 2147483647; pointer-events: none; }</style>
+</head>
+<body>
+<h1>Página que se carga después de Vista Clara</h1>
+<p>Como con run_at: document_start.</p>
+<script>
+  // Imita a React hidratando todo el documento (Next.js App Router): borra lo ajeno dentro de <html> y resetea sus clases
+  const hidratar = () => {
+    [...document.documentElement.children].forEach((n) => { if (n.tagName !== 'HEAD' && n.tagName !== 'BODY') n.remove(); });
+    document.documentElement.className = '';
+    window.__hidratado = (window.__hidratado || 0) + 1;
+  };
+  document.addEventListener('DOMContentLoaded', () => setTimeout(hidratar, 300));
+  addEventListener('load', () => setTimeout(hidratar, 1500));
+</script>
+</body>
+</html>

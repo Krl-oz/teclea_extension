@@ -1,0 +1,34 @@
+/* Vista Clara — estilos aplicados a la página. Cada ajuste depende de una clase en <html>.
+   Sin cambios de colores ni contraste (descartado: docs/DECISIONES.md, F06). */
+
+/* Foco siempre visible (teclado) */
+html.vc-on :focus-visible { outline: 4px solid #ffbf00 !important; outline-offset: 2px !important; }
+
+/* Marcar botones y enlaces al pasar o con el foco */
+html.vc-resaltar a:hover, html.vc-resaltar button:hover, html.vc-resaltar [role="button"]:hover,
+html.vc-resaltar input:hover, html.vc-resaltar select:hover,
+html.vc-resaltar a:focus, html.vc-resaltar button:focus, html.vc-resaltar [role="button"]:focus {
+  outline: 4px solid #ffbf00 !important; outline-offset: 2px !important; box-shadow: 0 0 0 8px #0b3d91 !important;
+}
+html.vc-resaltar a:not([class*="logo"]) { text-decoration: underline !important; text-underline-offset: 3px !important; }
+
+/* Flecha del mouse grande (F08) */
+html.vc-cursor, html.vc-cursor * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M4 2 L4 40 L14 30 L21 46 L28 43 L21 27 L36 27 Z' fill='%23000' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto !important;
+}
+
+/* Ayuda con el mouse: se oculta la flecha (salvo "mostrar también la flecha") y se usa el anillo */
+html.vc-estab:not(.vc-flecha), html.vc-estab:not(.vc-flecha) * { cursor: none !important; }
+html.vc-estab [data-vista-clara] { cursor: auto !important; }
+
+/* Botón marcado por el anillo */
+.vc-snap { outline: 4px solid #e0a000 !important; outline-offset: 3px !important; border-radius: 4px; }
+.vc-flash { outline: 6px solid #0b6b2e !important; outline-offset: 3px !important; }
+
+/* Botón sensible confirmado: el siguiente clic real pasa (F26) */
+.vc-armado { outline: 5px solid #0b6b2e !important; outline-offset: 4px !important; box-shadow: 0 0 0 10px rgba(11,107,46,.25) !important; }
+
+/* Lectura continua: bloque que se está leyendo (F14) */
+.vc-leyendo { background-color: rgba(255, 235, 59, .45) !important; outline: 3px solid #0b3d91 !important; outline-offset: 2px !important; }
+
+@media (prefers-reduced-motion: reduce) { html.vc-on * { scroll-behavior: auto !important; } }

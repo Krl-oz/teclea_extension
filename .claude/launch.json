@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "vista-clara2-demo", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "5518", "--bind", "127.0.0.1"], "port": 5518 }
+  ]
+}

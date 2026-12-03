@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>Prueba: zoom que sube y baja</title>
+<style>body { font: 16px system-ui, sans-serif; margin: 24px; } pre { background: #f4f4f4; padding: 12px; white-space: pre-wrap; }</style>
+</head>
+<body>
+<h1>Prueba de regresión: zoom que sube y baja sin parar</h1>
+<p>Carga <code>background.js</code> con un Chrome simulado: <code>setZoom</code> avisa (<code>onZoomChange</code>) con demora al azar,
+y cada pestaña imita al script de la página (cuando cambian las preferencias, pide el zoom nuevo).
+Compara con la versión anterior (<code>tests/background-anterior.js.txt</code>). Abrir con el servidor de la demo:
+<code>http://localhost:5518/tests/zoom-carrera.html</code></p>
+<pre id="salida">Corriendo…</pre>
+<script>
+const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+const azar = (a, b) => a + Math.random() * (b - a);
+
+async function crearMundo(codigoSW, utilJs, { tabs = [1, 2] } = {}) {
+  const oyentes = {};
+  const on = (n) => ({ addListener: (f) => (oyentes[n] = oyentes[n] || []).push(f) });
+  const emitir = (n, ...a) => (oyentes[n] || []).forEach((f) => f(...a));
+  const area = (nombre) => {
+    let datos = {}, avisos = Promise.resolve();
+    return {
+      async get(def) { await dormir(azar(0, 4)); const r = {}; for (const k in def) r[k] = k in datos ? structuredClone(datos[k]) : def[k]; return r; },
+      async set(obj) {
+        await dormir(azar(0, 4));
+        const cambios = {};
+        for (const k in obj) { cambios[k] = { oldValue: datos[k], newValue: structuredClone(obj[k]) }; datos[k] = structuredClone(obj[k]); }
+        // Chrome entrega los avisos de almacenamiento en orden (con demora, pero sin desordenarlos)
+        avisos = avisos.then(() => dormir(azar(0, 6))).then(() => emitir('storage', cambios, nombre));
+      },
+      _datos: () => datos
+    };
+  };
+  const zoom = Object.fromEntries(tabs.map((t) => [t, 1]));
+  const registro = { setZoom: 0, porTab: {} };
+  const chrome = {
+    storage: { local: area('local'), session: area('session'), onChanged: on('storage') },
+    tabs: {
+      async getZoom(id) { await dormir(azar(0, 3)); return zoom[id]; },
+      async setZoomSettings() { await dormir(azar(0, 3)); },
+      async setZoom(id, z) {
+        await dormir(azar(0, 5));
+        registro.setZoom++; registro.porTab[id] = (registro.porTab[id] || 0) + 1;
+        zoom[id] = z;
+        setTimeout(() => emitir('zoom', { tabId: id, newZoomFactor: z }), azar(5, 80)); // el aviso llega con demora
+      },
+      async query() { return tabs.map((id) => ({ id })); },
+      async sendMessage() { throw new Error('sin script'); },
+      async create() {}, async remove() {},
+      onUpdated: on('updated'), onActivated: on('activated'), onRemoved: on('removed'), onZoomChange: on('zoom')
+    },
+    scripting: { async getRegisteredContentScripts() { return []; }, async unregisterContentScripts() {}, async registerContentScripts() {},
+      async insertCSS() {}, async executeScript() {} },
+    runtime: { id: 'prueba', lastError: undefined, getURL: (p) => 'chrome-extension://prueba/' + p,
+      onMessage: on('mensaje'), onStartup: on('startup'), onInstalled: on('installed') },
+    action: { async setBadgeText() {}, async setBadgeBackgroundColor() {}, onClicked: on('clic') },
+    tts: { getVoices: (cb) => cb([]), stop() {}, speak() {}, pause() {}, resume() {} },
+    commands: { onCommand: on('comando') }
+  };
+  const self = {};
+  new Function('chrome', 'importScripts', 'self', codigoSW)(chrome, () => { new Function('window', utilJs)(self); }, self);
+  globalThis.VCU = self.VCU; // background.js usa VCU como global
+
+  await chrome.storage.local.set({ vc_activo: true, vc_prefs: { ...self.VCU.PREFS_DEFAULT, zoom: 1.25 } });
+  await dormir(20);
+
+  // Script de cada página: aplica el zoom de las preferencias (como visual.js)
+  const aplicado = {};
+  const mensaje = (tabId, msg) => emitir('mensaje', msg, { id: 'prueba', tab: { id: tabId } }, () => {});
+  const pedirZoom = (tabId, z) => { if (aplicado[tabId] !== z) { aplicado[tabId] = z; mensaje(tabId, { type: 'setZoom', zoom: z }); } };
+  chrome.storage.onChanged.addListener((ch, a) => {
+    if (a === 'local' && ch.vc_prefs && ch.vc_prefs.newValue) tabs.forEach((t) => setTimeout(() => pedirZoom(t, ch.vc_prefs.newValue.zoom), azar(0, 10)));
+  });
+  tabs.forEach((t) => pedirZoom(t, 1.25));
+  await dormir(400);
+
+  // La persona presiona A+ (o A−) varias veces seguidas en la pestaña 1 (como guardarPrefs + visual.aplicar)
+  const pulsar = async (z) => {
+    const { vc_prefs } = await chrome.storage.local.get({ vc_prefs: {} });
+    await chrome.storage.local.set({ vc_prefs: { ...vc_prefs, zoom: z } });
+    pedirZoom(1, z);
+  };
+  return { chrome, zoom, registro, pulsar, mensaje, emitir };
+}
+
+async function escenario(codigoSW, utilJs) {
+  const m = await crearMundo(codigoSW, utilJs);
+  for (const z of [1.5, 1.75, 2, 1.75, 1.5]) { await m.pulsar(z); await dormir(azar(10, 60)); }
+  await dormir(1500);            // tiempo para que todo se calme
+  const antes = m.registro.setZoom;
+  await dormir(1500);            // si sigue cambiando, oscila
+  const despues = m.registro.setZoom - antes;
+  const { vc_prefs } = await m.chrome.storage.local.get({ vc_prefs: {} });
+  const ok = despues === 0 && Object.values(m.zoom).every((z) => Math.abs(z - 1.5) < 0.001) && Math.abs(vc_prefs.zoom - 1.5) < 0.001;
+  return { ok, oscila: despues > 0, cambiosTrasCalma: despues, total: m.registro.setZoom, zoomFinal: { ...m.zoom }, pref: vc_prefs.zoom };
+}
+
+// Cambio de página: Chrome reinicia el zoom «por pestaña» al del sitio (100 %) y avisa. No es un cambio de la persona.
+async function escenarioNavegar(codigoSW, utilJs) {
+  const m = await crearMundo(codigoSW, utilJs);
+  await m.pulsar(1.5); await dormir(500);
+  m.emitir('updated', 1, { status: 'loading', url: 'https://tienda.cl/otra' }, {});
+  await dormir(azar(10, 40));
+  m.zoom[1] = 1; // Chrome reinicia
+  m.emitir('zoom', { tabId: 1, oldZoomFactor: 1.5, newZoomFactor: 1, zoomSettings: { mode: 'automatic', scope: 'per-tab' } });
+  await dormir(1200);
+  const { vc_prefs } = await m.chrome.storage.local.get({ vc_prefs: {} });
+  return { ok: Math.abs(vc_prefs.zoom - 1.5) < 0.001 && Math.abs(m.zoom[1] - 1.5) < 0.001 && Math.abs(m.zoom[2] - 1.5) < 0.001,
+    pref: vc_prefs.zoom, zoom: { ...m.zoom } };
+}
+
+(async () => {
+  const salida = document.getElementById('salida');
+  const traer = async (u) => (await fetch(u, { cache: 'no-store' })).text();
+  const [nuevo, viejo, util] = await Promise.all([traer('../background.js'), traer('background-anterior.js.txt'), traer('../src/util.js')]);
+  const REP = Number(new URLSearchParams(location.search).get('rep')) || 15, res = {};
+  for (const [nombre, codigo] of [['anterior', viejo], ['nuevo', nuevo]]) {
+    res[nombre] = { ok: 0, oscila: 0, ejemplos: [] };
+    for (let i = 0; i < REP; i++) {
+      const r = await escenario(codigo, util);
+      if (r.ok) res[nombre].ok++;
+      if (r.oscila) res[nombre].oscila++;
+      if (!r.ok && res[nombre].ejemplos.length < 2) res[nombre].ejemplos.push(r);
+      salida.textContent = JSON.stringify(res, null, 2);
+    }
+  }
+  for (const [nombre, codigo] of [['anterior', viejo], ['nuevo', nuevo]]) {
+    const r = { ok: 0, ejemplo: null };
+    for (let i = 0; i < 5; i++) { const x = await escenarioNavegar(codigo, util); if (x.ok) r.ok++; else r.ejemplo = x; }
+    res['navegar_' + nombre] = r;
+  }
+  // Freno: algo pide 1,25 y 1,5 alternados sin parar durante 3 s. Debe frenarse solo (máximo 16 cambios).
+  const m = await crearMundo(nuevo, util, { tabs: [7] });
+  const inicio = m.registro.setZoom, avisos = [], warn = console.warn;
+  console.warn = (...a) => { avisos.push(a.join(' ')); warn(...a); };
+  let z = 1.5;
+  for (const fin = Date.now() + 3000; Date.now() < fin;) { z = z === 1.5 ? 1.25 : 1.5; m.mensaje(7, { type: 'setZoom', zoom: z }); await dormir(40); }
+  await dormir(300);
+  console.warn = warn;
+  const cambios = m.registro.setZoom - inicio;
+  res.freno = { cambiosEn3s: cambios, ok: cambios <= 16 && avisos.some((a) => a.includes('demasiados cambios')) };
+  window.__resultado = res;
+  salida.textContent = `Repeticiones: ${REP} por versión\n` + JSON.stringify(res, null, 2);
+})();
+</script>
+</body>
+</html>

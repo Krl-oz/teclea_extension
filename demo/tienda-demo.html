@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Esta etiqueta hace que Vista Clara ofrezca la ayuda en esta página (como en las tiendas) -->
+<meta name="vista-clara-demo" content="1">
+<title>Tienda Demo</title>
+<script src="sim.js"></script>
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; color: #555; background: #fafafa; font-size: 14px; }
+  header { background: #fff; border-bottom: 1px solid #ddd; padding: 10px 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  header strong { color: #1a7f37; font-size: 20px; }
+  header input { flex: 1 1 140px; min-width: 0; max-width: 340px; padding: 6px; border: 1px solid #ccc; font-size: 13px; }
+  nav { position: relative; }
+  .menu-btn { background: #eee; border: 1px solid #ccc; padding: 6px 10px; font-size: 13px; }
+  .menu { position: absolute; top: 32px; left: 0; background: #fff; border: 1px solid #ccc; display: none; z-index: 5; min-width: 160px; }
+  .menu.open { display: block; }
+  .menu a { display: block; padding: 6px 10px; color: #555; font-size: 13px; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px; padding: 20px; }
+  .card { background: #fff; border: 1px solid #e5e5e5; padding: 12px; }
+  .img { height: 110px; background: linear-gradient(135deg, #dfe7f5, #f5e9df); margin-bottom: 8px; }
+  .name { color: #888; font-size: 13px; }
+  .price { color: #c00; font-size: 18px; font-weight: bold; margin: 6px 0; }
+  .qty { display: flex; gap: 2px; align-items: center; margin: 6px 0; }
+  .qty button { width: 22px; height: 22px; font-size: 12px; padding: 0; }
+  .qty span { width: 24px; text-align: center; }
+  .actions { display: flex; flex-wrap: wrap; gap: 4px; }
+  .actions button { font-size: 11px; padding: 4px 6px; }
+  .add { background: #1a7f37; color: #fff; border: 0; }
+  .fav { background: #fff; border: 1px solid #ccc; }
+  select { font-size: 12px; }
+  .opts { font-size: 12px; margin-top: 6px; }
+  #log { position: fixed; right: 12px; bottom: 12px; background: #111; color: #0f0; font: 13px monospace; padding: 8px 12px;
+    max-width: 360px; opacity: .9; }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="tienda-demo.html" aria-label="Tienda Demo, ir al inicio" style="text-decoration:none"><strong>Tienda Demo</strong></a>
+  <nav>
+    <!-- este menú se abre con mousedown (como muchas tiendas reales) -->
+    <button class="menu-btn" id="menuBtn">Categorías ▾</button>
+    <div class="menu" id="menu">
+      <a href="#tecnologia">Tecnología</a><a href="#hogar">Hogar</a><a href="#ropa">Ropa</a>
+    </div>
+  </nav>
+  <input id="buscar" placeholder="Buscar productos">
+  <a href="#carro" id="carroLink">Carro (<span id="carro">0</span>)</a>
+  <!-- botones juntos: uno normal y uno sensible (para probar que nunca se redirige a "pagar") -->
+  <button id="cupon" class="fav">Ver cupones</button><button id="pagar" class="add">Ir a pagar</button>
+  <button id="vaciar" class="fav">Vaciar carro</button>
+  <a href="producto-demo.html">Ficha de producto</a> <a href="articulo-demo.html">Artículo</a>
+</header>
+
+<main id="productos"></main>
+<div id="log">Último clic: —</div>
+
+<script>
+  const productos = [
+    ['Hervidor eléctrico 1,7 L', 19990], ['Audífonos inalámbricos', 24990], ['Lámpara de velador', 12990],
+    ['Juego de sábanas 2 plazas', 29990], ['Radio portátil', 15990], ['Polerón de algodón', 17990]
+  ];
+  const cont = document.getElementById('productos');
+  productos.forEach(([n, pr], i) => {
+    cont.insertAdjacentHTML('beforeend', `
+      <div class="card">
+        <div class="img"></div>
+        <div class="name">${n}</div>
+        <div class="price">$${pr.toLocaleString('es-CL')}</div>
+        <div class="qty"><button data-q="-1" data-i="${i}" aria-label="Disminuir cantidad">−</button><span id="q${i}">1</span><button data-q="1" data-i="${i}" aria-label="Aumentar cantidad">+</button></div>
+        <div class="actions"><button class="add" data-add="${i}">Agregar al carro</button><button class="fav" data-fav="${i}" aria-label="Cambiar favorito">♡</button>
+          <select data-sel="${i}"><option>Color</option><option>Negro</option><option>Blanco</option></select></div>
+        <label class="opts"><input type="checkbox" data-chk="${i}"> Despacho a domicilio</label>
+      </div>`);
+  });
+  const log = (t) => { document.getElementById('log').textContent = 'Último clic: ' + t; };
+  let carro = 0;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button,a,input');
+    if (!b) return;
+    if (b.dataset.q) {
+      const s = document.getElementById('q' + b.dataset.i);
+      s.textContent = Math.max(1, +s.textContent + +b.dataset.q);
+      log(`cantidad ${b.dataset.q > 0 ? '+' : '−'} (${productos[b.dataset.i][0]})`);
+    } else if (b.dataset.add) { carro++; document.getElementById('carro').textContent = carro; log('Agregar al carro: ' + productos[b.dataset.add][0]); }
+    else if (b.dataset.fav) { b.textContent = b.textContent === '♡' ? '♥' : '♡'; log('Favorito: ' + productos[b.dataset.fav][0]); }
+    else if (b.dataset.chk) log('Despacho: ' + (b.checked ? 'sí' : 'no'));
+    else if (b.id === 'pagar') log('IR A PAGAR');
+    else if (b.id === 'cupon') log('Ver cupones');
+    else if (b.id === 'vaciar') { carro = 0; document.getElementById('carro').textContent = 0; log('VACIAR CARRO'); }
+    else if (b.tagName === 'A') log('Enlace: ' + b.textContent);
+  });
+  document.getElementById('menuBtn').addEventListener('mousedown', (e) => {
+    document.getElementById('menu').classList.toggle('open'); log('Menú Categorías (mousedown)');
+  });
+  document.getElementById('buscar').addEventListener('focus', () => log('Buscador enfocado'));
+  document.addEventListener('change', (e) => { if (e.target.dataset.sel) log('Color: ' + e.target.value); });
+</script>
+
+<script>if (VCSIM.activo) VCSIM.cargar();</script>
+</body>
+</html>

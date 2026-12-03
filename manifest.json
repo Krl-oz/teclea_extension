@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Teclea+",
+  "version": "1.0.0",
+  "description": "Ayuda a navegar con mayor comodidad: letra más grande, lectura en voz alta y ayuda para apuntar con el mouse.",
+  "permissions": ["storage", "tts", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "iconos/icono16.png",
+    "32": "iconos/icono32.png",
+    "48": "iconos/icono48.png",
+    "128": "iconos/icono128.png"
+  },
+  "action": {
+    "default_title": "Teclea+: ayudas de navegación",
+    "default_icon": {
+      "16": "iconos/icono16.png",
+      "32": "iconos/icono32.png",
+      "48": "iconos/icono48.png"
+    }
+  },
+  "commands": {
+    "alternar-pausa": {
+      "suggested_key": { "default": "Alt+Shift+V" },
+      "description": "Pausar o reanudar Teclea+ en esta pestaña"
+    }
+  }
+}

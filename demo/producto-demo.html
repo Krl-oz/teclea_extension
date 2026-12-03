@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="vista-clara-demo" content="1">
+<title>Hervidor eléctrico 1,7 L — Tienda Demo</title>
+<script src="sim.js"></script>
+<!-- Datos estructurados como los que publican las tiendas reales: Vista Clara los usa para el resumen (F25) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Hervidor eléctrico 1,7 L acero inoxidable",
+  "brand": { "@type": "Brand", "name": "Marca Demo" },
+  "description": "Hervidor de 1,7 litros con apagado automático, base giratoria de 360 grados, indicador de nivel de agua y luz de encendido. Ideal para preparar té, café o sopas instantáneas en pocos minutos. Incluye filtro antisarro removible.",
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.6", "reviewCount": "128" },
+  "offers": {
+    "@type": "Offer",
+    "price": "19990",
+    "priceCurrency": "CLP",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; color: #555; background: #fafafa; font-size: 14px; }
+  header { background: #fff; border-bottom: 1px solid #ddd; padding: 10px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  header strong { color: #1a7f37; font-size: 20px; }
+  .ficha { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; padding: 20px; max-width: 960px; }
+  .img { aspect-ratio: 1; background: linear-gradient(135deg, #dfe7f5, #f5e9df); }
+  h1 { font-size: 18px; color: #333; }
+  .price { color: #c00; font-size: 24px; font-weight: bold; }
+  .small { font-size: 11px; color: #999; }
+  .actions button { font-size: 12px; padding: 6px 10px; margin: 4px 2px; }
+  .add { background: #1a7f37; color: #fff; border: 0; }
+  #log { position: fixed; right: 12px; bottom: 12px; background: #111; color: #0f0; font: 13px monospace; padding: 8px 12px; }
+</style>
+</head>
+<body>
+<header><a class="logo" href="tienda-demo.html" aria-label="Tienda Demo, ir al inicio"><strong>Tienda Demo</strong></a><a href="tienda-demo.html">Volver a la tienda</a><a href="articulo-demo.html">Artículo</a></header>
+<div class="ficha">
+  <div class="img" role="img" aria-label="Foto del hervidor"></div>
+  <div>
+    <p class="small">Marca Demo · SKU 000123</p>
+    <h1>Hervidor eléctrico 1,7 L acero inoxidable</h1>
+    <p class="small">★★★★☆ 4,6 (128 opiniones)</p>
+    <p class="price">$19.990</p>
+    <p class="small">Precio normal $24.990 · Despacho desde $3.990 · Retiro en tienda gratis</p>
+    <p>Hervidor de 1,7 litros con apagado automático, base giratoria de 360 grados, indicador de nivel de agua y luz de encendido.</p>
+    <div class="actions">
+      <label>Cantidad <select><option>1</option><option>2</option><option>3</option></select></label>
+      <button class="add" id="agregar">Agregar al carro</button>
+      <button id="comprar">Comprar ahora</button>
+      <button id="fav">♡ Favorito</button>
+    </div>
+    <h2>Especificaciones</h2>
+    <ul><li>Capacidad: 1,7 litros</li><li>Potencia: 2.200 W</li><li>Material: acero inoxidable</li><li>Garantía: 12 meses</li></ul>
+  </div>
+</div>
+<div id="log">Último clic: —</div>
+<script>
+  const log = (t) => { document.getElementById('log').textContent = 'Último clic: ' + t; };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b) log(b.textContent.trim().toUpperCase());
+  });
+</script>
+<script>if (VCSIM.activo) VCSIM.cargar();</script>
+</body>
+</html>

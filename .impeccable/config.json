@@ -1,0 +1,89 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "demo/producto-demo.html"
+        ],
+        "createdAt": "2026-12-03T01:30:42.362Z",
+        "reason": "Claude: demo fixture that deliberately imitates a hard-to-read store/article so the accessibility extension has something to fix"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "demo/producto-demo.html"
+        ],
+        "createdAt": "2026-12-03T01:30:42.655Z",
+        "reason": "Claude: demo fixture that deliberately imitates a hard-to-read store/article so the accessibility extension has something to fix"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "demo/articulo-demo.html"
+        ],
+        "createdAt": "2026-12-03T01:30:42.856Z",
+        "reason": "Claude: demo fixture that deliberately imitates a hard-to-read store/article so the accessibility extension has something to fix"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "demo/articulo-demo.html"
+        ],
+        "createdAt": "2026-12-03T01:30:43.024Z",
+        "reason": "Claude: demo fixture that deliberately imitates a hard-to-read store/article so the accessibility extension has something to fix"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "demo/tienda-demo.html"
+        ],
+        "createdAt": "2026-12-03T01:30:43.228Z",
+        "reason": "Claude: demo fixture that deliberately imitates a hard-to-read store/article so the accessibility extension has something to fix"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "demo/tienda-demo.html"
+        ],
+        "createdAt": "2026-12-03T01:30:43.493Z",
+        "reason": "Claude: demo fixture that deliberately imitates a hard-to-read store/article so the accessibility extension has something to fix"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "demo/producto-demo.html"
+        ],
+        "createdAt": "2026-12-03T01:40:56.033Z",
+        "reason": "Claude: demo fixture imitating a generic store/news site (Arial/Georgia) on purpose"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "demo/articulo-demo.html"
+        ],
+        "createdAt": "2026-12-03T01:40:56.188Z",
+        "reason": "Claude: demo fixture imitating a generic store/news site (Arial/Georgia) on purpose"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "demo/tienda-demo.html"
+        ],
+        "createdAt": "2026-12-03T01:40:56.366Z",
+        "reason": "Claude: demo fixture imitating a generic store/news site (Arial/Georgia) on purpose"
+      }
+    ]
+  }
+}

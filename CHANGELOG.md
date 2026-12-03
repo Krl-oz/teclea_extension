@@ -1,0 +1,102 @@
+# Cambios
+
+## Sin publicar
+- **Marcar botones y enlaces siempre activo**: con la ayuda encendida, los botones y enlaces se marcan al pasar el mouse o con el foco (borde amarillo) y los enlaces se subrayan. Ya no es una opción en «Más ajustes» y se quitó la preferencia `resaltar`.
+- **Corrección: el zoom podía subir y bajar sin parar.**
+  - Causa: por pestaña se recordaba solo el último zoom puesto por la extensión. Con dos cambios seguidos (A+ rápido, o dos pestañas), el aviso de Chrome del primero se tomaba como un cambio hecho a mano y se guardaba como preferencia. Las páginas lo volvían a aplicar y se armaba un ping-pong.
+  - Ahora se recuerda la lista de cambios en camino. Mientras haya cambios propios pendientes no se adopta nada «a mano».
+  - Los pedidos de una misma pestaña van en fila y gana el último.
+  - Freno de seguridad: más de 15 cambios en 10 s en una pestaña pausan el zoom de esa pestaña por 30 s.
+  - Al cambiar de página, Chrome vuelve el zoom a 100 %. Antes eso se guardaba como si la persona lo hubiera elegido. Ahora se ignora y se vuelve a aplicar su zoom.
+  - Prueba: `tests/zoom-carrera.html`. Versión anterior: 2 de 15 correctas, una oscilando, y perdía el zoom al navegar 4 de 5 veces. Nueva: 15 de 15 y 5 de 5. El freno detiene un bucle forzado.
+- **Revisión de errores posibles** (2026-12-03):
+  - Extensión recargada con pestañas abiertas: el script viejo ya no redirige ni frena clics, no lee y no pide confirmaciones. Antes podía tragarse clics sin mostrar nada.
+  - Confirmación de pago: si la tienda vuelve a dibujar el botón confirmado, el siguiente clic pasa. Antes se volvía a preguntar sin fin.
+  - «Desactivar» en el aviso de ayuda automática con el mouse ahora la apaga del todo. Antes volvía a activarse sola en la página siguiente.
+  - La voz de una pestaña ya no se corta cuando otra pestaña se oculta o se cierra.
+  - «¿Qué busca?»: si se cierra o se hace otra pregunta, ya no aparece tarde la respuesta anterior.
+  - Clic en la barra de desplazamiento de una lista (menús, carro lateral): ya no se desvía al producto de al lado.
+  - Si el botón marcado está tapado o fuera de la pantalla, se avisa en vez de no hacer nada.
+  - Letra extra: el texto dentro de otro texto (negritas, enlaces) ya no se agranda dos veces.
+  - Si una página quita la interfaz sin parar, se deja de reponer después de 60 veces (antes podía seguir para siempre).
+- Mensaje inicial más corto: «Le agrandamos la letra, le leemos en voz alta y le ayudamos con el mouse. Puede quitarla cuando quiera.»
+- **Nombre: Teclea+** en lo que ve la persona (nombre de la extensión, título del botón, «Desactivar Teclea+»). La voz lo dice «Teclea plus». El código interno (`VC`, `data-vista-clara`) no cambia.
+- **Corrección: error al recargar la extensión con pestañas abiertas** («Extension context invalidated» en `base.js`).
+  - El script viejo que queda en la pestaña ya no intenta guardar.
+  - Su interfaz se retira sola y la reemplaza la nueva.
+- **«¿Qué busca?» termina de explicar antes de leer otra cosa**: sus explicaciones tienen prioridad. La lectura de lo que se señala y los avisos esperan. Solo otra pregunta o «Detener» la cortan.
+- **«¿Dónde estoy?» corto**: solo la tienda y la sección, por ejemplo «Está en Ripley, en la página de inicio.». Ya no lee el título de la página. Si hay una ventana encima, lo dice en una frase.
+- **Volver se enseña, no se hace solo**:
+  - Nuevo botón propio «← Volver» abajo, con la misma flecha del navegador, para aprender el símbolo.
+  - «¿Cómo vuelvo a la página anterior?» marca ese botón, explica dónde está la flecha y una flecha amarilla señala la del navegador, arriba a la izquierda.
+  - Se vuelve solo cuando la persona presiona «← Volver».
+- **Revisión de interfaz pedida por el equipo** (2026-12-03):
+  - Botones en pantalla: «⚙ Configuración» (antes «Vista Clara»), «Activar ayuda» si está apagada y «En pausa · Reanudar ayuda».
+  - Configuración centrada en la pantalla, con encabezado rosado y «✕ Cerrar» (antes «Minimizar»).
+  - La configuración solo tiene ajustes. Se quitaron: Aprender, «¿Qué busca?», Escuchar/Detener, intensidades y práctica del mouse, nombres técnicos de voces.
+  - Lectura en voz alta: activar o desactivar. Siempre lee lo que se señala; la opción «cuando yo lo pida» se convierte sola.
+  - Velocidad lenta, normal o rápida, con demostración al elegir. Normal por defecto.
+  - Nueva preferencia `hablante`: voz de mujer u hombre. Si no hay voz de ese tipo, se avisa y se usa la otra.
+  - Ayuda con el mouse: solo activada o desactivada. Activada, se pone en marcha sola al detectar temblor.
+  - «Leer toda la página», «Lectura fácil» y «Resumen del producto» pasan a «Más ajustes».
+  - La barra «Detener lectura» pasa abajo, al lado contrario de los botones, para no tapar la configuración.
+- **Asistente en 2 pasos**: títulos centrados y texto justificado.
+  - Paso 1: «Achicar / Agrandar letra» con una A pequeña y una grande, y solo «Siguiente» (se quitó «Listo, solo esto»).
+  - Paso 2: «¿Quiere que le ayudemos a leer?» Sí / No, a velocidad normal.
+  - Se quitó el paso 3, la práctica de 5 círculos. Termina en «¡Así quedó su ayuda!» y se lee en voz alta.
+  - Tono más amable en los mensajes. Color del equipo #FFC0CB con texto oscuro.
+- **Aprender** abre `https://teclea-plus.vercel.app/`. El centro local `aprende/` ya no se abre.
+- **Preguntar hablando**:
+  - Explica en 2 pasos cómo activar el micrófono.
+  - Una flecha amarilla señala el mensaje de Chrome: «Presione Permitir».
+  - Si el micrófono está bloqueado, muestra cómo desbloquearlo.
+- **Corrección: la invitación y el panel no se veían en algunas tiendas (se oía la voz, pero no aparecía nada).**
+  - Causa: tiendas con Next.js «App Router», como Paris, hidratan todo el documento con React y borran lo ajeno dentro de `<html>`. Eso incluía la interfaz de Vista Clara, agregada al inicio de la carga.
+  - Ahora la interfaz se agrega al terminar de cargar, o cuando hay algo que mostrar.
+  - Si la página la saca, se vuelve a poner, con un máximo de 20 veces cada 10 s.
+  - Al mostrar algo, queda al final de `<html>`, encima de las capas de la página.
+  - Si React quita las clases de `<html>`, se vuelven a aplicar.
+  - Prueba: `demo/hidratacion-demo.html?sim&mudo`.
+- **Asistente guía en tiendas** (botón amarillo «❓ ¿Qué busca?» y sección en el panel): preguntas frecuentes, pregunta escrita
+  y, si se autoriza, hablada. Marca con borde amarillo:
+  - Buscador, carro, Agregar al carro, pagar, iniciar sesión, categorías, inicio de la tienda, precio, despacho, ayuda y botón para cerrar ventanas.
+  - Dice dónde está («arriba a la derecha») y felicita cuando la persona hace el clic. Nunca hace clic por la persona.
+  - Selectores a mano para Falabella, Paris y Ripley, más búsqueda por texto para cualquier tienda.
+- **¿Dónde estoy?** y **Volver a la página anterior**: tienda, tipo de página, título, aviso de ventana abierta encima.
+- **Aviso de vueltas**: si la persona vuelve una y otra vez a las mismas páginas, se ofrece ayuda para ubicarse.
+- **Centro de aprendizaje**:
+  - «Salir y volver a donde estaba» y «← Volver al inicio del centro» en cada módulo.
+  - Módulo **Teclado**: muestra la tecla presionada, avisa del Bloq Mayús y da pistas cuando casi está.
+  - Módulo **Navegar**: enlace, flecha atrás del navegador, aviso con X pequeña y Escape.
+- Nueva preferencia `permitirVozEntrada` (apagada). Nuevos `src/guia-datos.js` (puro, con pruebas) y `src/guia.js`.
+- Demos: «Tienda Demo» ahora es un logo con enlace al inicio, como en las tiendas reales.
+- Ícono propio (ojo blanco sobre azul) en 16, 32, 48 y 128 px, declarado en el manifest y en el botón de la extensión.
+- Voz: si no hay voz femenina local en español, se usa una voz local masculina antes que una voz por internet.
+- Privacidad (F22): el service worker también rechaza leer texto de la página con una voz en la nube sin autorización.
+- `.gitignore` para cachés de herramientas locales.
+- Acciones sensibles (F26) con contexto, no solo texto:
+  - En páginas de pago (`/checkout`, `?paso=pago`…) también piden confirmar «Continuar», «Siguiente», «Ir al…» y los envíos de formulario.
+  - Botones que envían formularios con campos de tarjeta o hacia una URL de pago.
+  - Botones de solo ícono de basurero (clases o archivo del ícono).
+  - Palabras con tilde («Suscríbete», «Confirmación»).
+  - Ya no se marcan textos informativos: «Medios de pago», «Pagos», «Pagado», «PayPal», `/medios-de-pago`.
+- 4 pruebas nuevas (29 en total).
+- Service worker: los cambios a `pausas`, `zoomPrevio` y `zoomEsperado` pasan por una cola (`modificarSesion`).
+  - Antes, dos eventos simultáneos podían borrar lo que guardó el otro. Por ejemplo, al desactivar, una pestaña podía quedar con 125 %, y al pausar dos pestañas a la vez se perdía una pausa.
+  - `zoomEsperado` ahora se guarda en `storage.session`. Antes, si Chrome dormía el service worker, el zoom de vista previa del asistente podía guardarse como preferencia.
+- Carga solo donde hace falta. Antes se cargaban ~105 KB de JS y un elemento en el DOM de todas las páginas.
+  - Los scripts de página se registran desde el service worker (`chrome.scripting`), ya no en `content_scripts`.
+  - Siempre: sitios de invitación (tiendas, sitios que agregó la persona, localhost).
+  - Solo con la ayuda activa: todas las demás páginas.
+  - Al activar, se inyecta en las pestañas ya abiertas. El ícono inyecta en la pestaña actual si hace falta.
+  - Permisos nuevos: `scripting` y `host_permissions: <all_urls>`. El aviso al instalar es el mismo que antes.
+
+## 1.0.0 — 2026-12-02
+Reescritura modular a partir de la 0.1.0 (ver `docs/ESTADO_ACTUAL.md` y `docs/DECISIONES.md`).
+- Invitación «¿Le gustaría navegar con mayor comodidad?», asistente de 3 pasos con práctica y resumen; perfiles por persona.
+- Modo activo hasta desactivar, pausa por pestaña (Alt+Shift+V), insignia ON/II, zoom por pestaña con restauración.
+- Voz local primero, lectura a petición, al señalar, continua por bloques y vista de lectura fácil; resumen de producto (JSON-LD).
+- Ayuda con el mouse con 3 intensidades, nombre del botón marcado, auto-activación por temblor, filtro de doble clic contextual, menús al pasar (experimental).
+- Confirmación en dos pasos antes de acciones sensibles; nunca se redirige un clic hacia ellas.
+- Centro de aprendizaje con tienda de práctica guiada; simulador `?sim` y 25 pruebas automáticas.
+- Quitado: opciones de colores y alto contraste.

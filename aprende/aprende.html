@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centro de aprendizaje — Vista Clara</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="aprende.css">
+<!-- Sin scripts en línea: las páginas de la extensión no los permiten (CSP de MV3) -->
+<script src="../demo/sim.js"></script>
+<script src="modo.js"></script>
+<script src="../src/util.js"></script>
+<script src="../src/tremor.js"></script>
+<script src="../src/base.js"></script>
+<script src="../src/voz.js"></script>
+<script src="../src/ui.js"></script>
+<script src="../src/visual.js"></script>
+<script src="../src/puntero.js"></script>
+<script src="../src/seguridad.js"></script>
+<script src="../src/lectura.js"></script>
+<script src="../src/main.js"></script>
+<script src="aprende.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-fila">
+    <h1>Centro de aprendizaje</h1>
+    <button class="btn salir" id="salir">✕ Salir y volver a donde estaba</button>
+  </div>
+  <p>Practique aquí sin miedo: nada de esta página compra, envía ni borra algo de verdad.</p>
+  <nav aria-label="Módulos">
+    <a href="#inicio">Inicio</a>
+    <a href="#mouse">Mouse</a>
+    <a href="#teclado">Teclado</a>
+    <a href="#scroll">Bajar y subir</a>
+    <a href="#web">Navegar</a>
+    <a href="#formulario">Formulario</a>
+    <a href="#tienda">Tienda de práctica</a>
+  </nav>
+</header>
+<p class="salir-aviso" id="salir-aviso" hidden>Para salir, cierre esta pestaña con la X que está arriba, en la pestaña «Centro de aprendizaje».</p>
+
+<main>
+  <section id="m-inicio" data-modulo="inicio">
+    <h2>¿Qué quiere practicar?</h2>
+    <div class="tarjetas">
+      <a class="tarjeta" href="#mouse"><strong>Usar el mouse</strong><span>Apuntar y hacer clic, con y sin ayuda.</span></a>
+      <a class="tarjeta" href="#teclado"><strong>Usar el teclado</strong><span>Escribir, borrar, mayúsculas, tildes, la @ y la tecla Enter.</span></a>
+      <a class="tarjeta" href="#scroll"><strong>Bajar y subir</strong><span>Moverse por una página larga con la rueda del mouse.</span></a>
+      <a class="tarjeta" href="#web"><strong>Navegar por internet</strong><span>Abrir enlaces, volver atrás y cerrar avisos que aparecen encima.</span></a>
+      <a class="tarjeta" href="#formulario"><strong>Llenar un formulario</strong><span>Con datos de ejemplo, nada se envía.</span></a>
+      <a class="tarjeta" href="#tienda"><strong>Comprar paso a paso</strong><span>Una tienda de práctica: buscar, agregar al carro y "pagar" sin cobrar nada.</span></a>
+    </div>
+  </section>
+
+  <section id="m-mouse" data-modulo="mouse" hidden>
+    <h2>Usar el mouse</h2>
+    <p data-guia>Haga clic en el círculo azul. Cada vez se hace un poco más pequeño. Pruebe primero sin ayuda y después con ayuda.</p>
+    <div class="fila" role="group" aria-label="Ayuda con el mouse">
+      <button class="btn" data-ayuda="no">Sin ayuda</button>
+      <button class="btn" data-ayuda="si">Con ayuda</button>
+    </div>
+    <div class="arena" id="arena"><button class="diana" id="diana" aria-label="Círculo azul"></button></div>
+    <p class="marcador" aria-live="polite">Aciertos: <strong id="aciertos">0</strong> · Clics fuera: <strong id="fallos">0</strong></p>
+    <h3>Botones pequeños y juntos</h3>
+    <p>En muchas tiendas los botones son así de chicos. Intente sumar hasta 5 sin equivocarse.</p>
+    <div class="fila mini"><button id="menos" aria-label="Restar uno">−</button><span id="cantidad">1</span><button id="mas" aria-label="Sumar uno">+</button></div>
+  </section>
+
+  <section id="m-teclado" data-modulo="teclado" hidden>
+    <h2>Usar el teclado</h2>
+    <p data-guia>Vamos a practicar las teclas que más se usan al comprar por internet. Haga clic en cada cuadro blanco y siga la indicación. Abajo le muestro el nombre de cada tecla que presiona.</p>
+    <p class="tecla-actual" aria-live="polite">Tecla que presionó: <strong id="ultima-tecla">ninguna todavía</strong></p>
+    <p class="bloq" id="bloq-mayus" hidden>Ojo: está encendido <strong>Bloq Mayús</strong> y todo sale en mayúscula. Presione una vez la tecla Bloq Mayús (a la izquierda, sobre ⇧ Mayús) para apagarlo.</p>
+    <ol class="ejercicios">
+      <li data-ej="palabra"><h3>Escribir una palabra</h3>
+        <p>Escriba: <span class="meta">casa</span></p>
+        <input aria-label="Escriba casa" autocomplete="off" spellcheck="false"><p class="pista" aria-live="polite"></p></li>
+      <li data-ej="mayus"><h3>Una mayúscula</h3>
+        <p>Escriba <span class="meta">Ana</span> con la A grande: mantenga apretada la tecla <kbd>⇧ Mayús</kbd> (la flecha hacia arriba, a la izquierda), presione la <kbd>A</kbd>, suelte las dos y siga con «na».</p>
+        <input aria-label="Escriba Ana con mayúscula" autocomplete="off" spellcheck="false"><p class="pista" aria-live="polite"></p></li>
+      <li data-ej="borrar"><h3>Borrar</h3>
+        <p>Aquí dice «gatoo»: sobra una o. Haga clic al final de la palabra y presione una vez <kbd>⌫ Retroceso</kbd> (la tecla con la flecha hacia la izquierda, arriba a la derecha de las letras).</p>
+        <input value="gatoo" aria-label="Borre la última letra para que diga gato" autocomplete="off" spellcheck="false"><p class="pista" aria-live="polite"></p></li>
+      <li data-ej="tilde"><h3>La tilde</h3>
+        <p>Escriba <span class="meta">café</span>: después de «caf», presione la tecla de la tilde <kbd>´</kbd> (a la derecha de la Ñ), suéltela —no aparece nada todavía— y presione la <kbd>e</kbd>.</p>
+        <input aria-label="Escriba café con tilde" autocomplete="off" spellcheck="false"><p class="pista" aria-live="polite"></p></li>
+      <li data-ej="espacio"><h3>El espacio</h3>
+        <p>Escriba <span class="meta">buenos días</span>. Para separar las palabras use la <kbd>barra espaciadora</kbd>: la tecla larga de abajo.</p>
+        <input aria-label="Escriba buenos días" autocomplete="off" spellcheck="false"><p class="pista" aria-live="polite"></p></li>
+      <li data-ej="enter"><h3>La tecla Enter</h3>
+        <p>En los buscadores, después de escribir se presiona <kbd>↵ Enter</kbd> (la tecla grande a la derecha de las letras). Escriba <span class="meta">pan</span> y presione Enter.</p>
+        <form class="fila" id="form-enter"><input aria-label="Escriba pan y presione Enter" autocomplete="off" spellcheck="false"></form><p class="pista" aria-live="polite"></p></li>
+      <li data-ej="arroba"><h3>La arroba @ de los correos</h3>
+        <p>Escriba este correo de práctica: <span class="meta">rosa@ejemplo.cl</span>. Para la <kbd>@</kbd>, mantenga apretada <kbd>AltGr</kbd> (a la derecha de la barra espaciadora) y presione la <kbd>Q</kbd>. En algunos teclados es <kbd>AltGr</kbd> + <kbd>2</kbd>.</p>
+        <input aria-label="Escriba rosa arroba ejemplo punto cl" autocomplete="off" spellcheck="false"><p class="pista" aria-live="polite"></p></li>
+    </ol>
+    <p id="teclado-ok" class="exito" hidden>¡Excelente! Ya sabe escribir, borrar, poner mayúsculas, tildes y la @, y buscar con Enter.</p>
+  </section>
+
+  <section id="m-scroll" data-modulo="scroll" hidden>
+    <h2>Bajar y subir en una página</h2>
+    <p data-guia>Gire la rueda del mouse hacia usted para bajar. Busque la estrella al final de la página y presione el botón que está al lado.</p>
+    <div class="largo">
+      <p>Siga bajando… ⬇</p><p>Un poco más… ⬇</p><p>¡Ya casi! ⬇</p><p>Siga… ⬇</p>
+      <p class="estrella">⭐ <button class="btn" id="encontre">¡La encontré!</button></p>
+    </div>
+    <p id="scroll-ok" class="exito" hidden>¡Muy bien! Ahora gire la rueda hacia el otro lado para volver arriba, o presione <button class="btn" id="arriba">Volver arriba</button></p>
+  </section>
+
+  <section id="m-web" data-modulo="web" hidden>
+    <h2>Navegar por internet</h2>
+    <p data-guia>Practique tres cosas que sirven en todas las páginas: abrir un enlace, volver a la página anterior y cerrar un aviso que aparece encima.</p>
+    <ol class="ejercicios">
+      <li data-ej="enlace"><h3>Abrir un enlace</h3>
+        <p>Un enlace es una palabra que lleva a otra página. Suele estar en azul y subrayado, y al pasar el mouse encima la flecha se convierte en una mano 👆.</p>
+        <p>Haga clic en este enlace: <a class="enlace-practica" href="#web-recetas">Recetas de cocina</a></p></li>
+      <li data-ej="atras"><h3>Volver a la página anterior</h3>
+        <p>Para volver, use la flecha <kbd>←</kbd> que está arriba a la izquierda de la ventana, al lado de la dirección de la página. También sirve mantener <kbd>Alt</kbd> y presionar <kbd>←</kbd>.</p>
+        <div class="dibujo-barra" aria-hidden="true"><span class="flecha-atras">←</span><span class="flecha-gris">→</span><span class="flecha-gris">⟳</span><span class="direccion">https://www.tienda.cl/recetas</span></div>
+        <p class="nota-web">Pruébelo: abra el enlace de arriba y después vuelva con la flecha.</p></li>
+      <li data-ej="aviso"><h3>Cerrar un aviso que aparece encima</h3>
+        <p>Muchas tiendas muestran avisos encima de la página. Para cerrarlos, busque la <kbd>X</kbd>, casi siempre arriba a la derecha del aviso. También puede presionar <kbd>Esc</kbd>, arriba a la izquierda del teclado.</p>
+        <button class="btn" id="mostrar-aviso">Mostrar un aviso de práctica</button></li>
+      <li data-ej="perdido"><h3>Si se pierde</h3>
+        <p>En las tiendas, Vista Clara tiene un botón amarillo <strong>❓ ¿Qué busca?</strong>. Ahí, «¿Dónde estoy?» le dice en qué página está y le ayuda a volver. Y si da vueltas por las mismas páginas, Vista Clara le ofrecerá ayuda.</p>
+        <button class="btn" id="entendido-perdido">Entendido</button></li>
+    </ol>
+    <p id="web-ok" class="exito" hidden>¡Muy bien! Ya sabe abrir enlaces, volver atrás y cerrar avisos.</p>
+  </section>
+
+  <section id="m-web-recetas" data-modulo="web-recetas" data-padre="web" hidden>
+    <div class="pagina-falsa">
+      <p class="cinta">Esta es otra página (de práctica)</p>
+      <h2>Recetas de cocina</h2>
+      <p data-guia>¡Llegó a otra página! Ahora vuelva a la anterior con la flecha ← de arriba a la izquierda de la ventana.</p>
+      <p>Sopaipillas: mezcle zapallo cocido, harina, una pizca de sal y manteca. Estire la masa, corte círculos y fríalos hasta que estén dorados.</p>
+      <button class="btn" id="no-encuentro">No encuentro la flecha</button>
+      <div id="ayuda-flecha" hidden>
+        <p>La flecha está en la parte de más arriba de la ventana, a la izquierda, antes de la dirección de la página. Se ve así:</p>
+        <div class="dibujo-barra" aria-hidden="true"><span class="flecha-atras">←</span><span class="flecha-gris">→</span><span class="flecha-gris">⟳</span><span class="direccion">https://www.tienda.cl/recetas</span></div>
+        <p>Si igual no la encuentra, use este botón (hace lo mismo):</p>
+        <button class="btn primario" id="atras-boton">← Volver a la página anterior</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="aviso-fondo" id="aviso-fondo" hidden>
+    <div class="aviso-falso" role="dialog" aria-modal="true" aria-labelledby="aviso-t">
+      <button class="x-chica" id="aviso-x" aria-label="Cerrar">×</button>
+      <h3 id="aviso-t">¡Oferta especial!</h3>
+      <p>Deje su correo y reciba un 10 % de descuento en su primera compra.</p>
+      <button class="btn" id="aviso-oferta">Ver la oferta</button>
+    </div>
+  </div>
+
+  <section id="m-formulario" data-modulo="formulario" hidden>
+    <h2>Llenar un formulario</h2>
+    <p data-guia>Use estos datos de ejemplo: nombre Rosa Pérez, comuna Providencia. No escriba sus datos reales. Al final presione Enviar formulario de práctica.</p>
+    <form id="form" autocomplete="off" novalidate>
+      <label>Nombre (de ejemplo)<input name="nombre" placeholder="Rosa Pérez"></label>
+      <label>Comuna (de ejemplo)<input name="comuna" placeholder="Providencia"></label>
+      <label>Región
+        <select name="region"><option value="">Elija una</option><option>Metropolitana</option><option>Valparaíso</option><option>Biobío</option></select>
+      </label>
+      <label class="check"><input type="checkbox" name="noticias"> Quiero recibir noticias (práctica)</label>
+      <button class="btn primario" type="submit">Enviar formulario de práctica</button>
+    </form>
+    <p id="form-ok" class="exito" hidden>¡Muy bien! Antes de enviar, Vista Clara le preguntó si quería continuar. Esto no se envió a ninguna parte: es solo práctica.</p>
+  </section>
+
+  <section id="m-tienda" data-modulo="tienda" hidden>
+    <h2>Tienda de práctica</h2>
+    <ol class="pasos" aria-label="Pasos de la tarea">
+      <li data-paso="1">Buscar «tetera»</li><li data-paso="2">Agregar al carro</li><li data-paso="3">Ver el carro</li><li data-paso="4">Pagar (simulado)</li>
+    </ol>
+    <p class="indicacion" id="indicacion" aria-live="polite"></p>
+    <div class="tienda">
+      <form id="buscador" class="fila" role="search">
+        <label class="oculto-visual" for="q">Buscar productos</label>
+        <input id="q" placeholder="Buscar productos" autocomplete="off">
+        <button class="btn" type="submit">Buscar</button>
+        <button class="btn" type="button" id="ver-carro">Ver carro (<span id="n-carro">0</span>)</button>
+      </form>
+      <div id="resultados" class="resultados"></div>
+      <div id="carro" class="carro" hidden>
+        <h3>Su carro</h3>
+        <ul id="lista-carro"></ul>
+        <p>Total: <strong id="total">$0</strong></p>
+        <button class="btn primario" id="pagar">Pagar (simulado)</button>
+      </div>
+    </div>
+    <p id="tienda-ok" class="exito" hidden>¡Lo logró! Fue una compra simulada: no se cobró nada ni se envió ningún dato. Fíjese que antes de pagar Vista Clara le pidió confirmar.</p>
+    <button class="btn" id="reiniciar-tienda">Empezar de nuevo</button>
+  </section>
+</main>
+</body>
+</html>

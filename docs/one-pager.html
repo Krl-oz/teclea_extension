@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teclea+ · One pager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root{
+    --ink:#1d1a1c; --muted:#5a5157; --rose:#FFC0CB; --rose-soft:#fff0f3; --rose-deep:#b3264f;
+    --paper:#fffdfd; --line:#ecd9de; --yellow:#ffd23f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#eee}
+  body{font-family:"Atkinson Hyperlegible",system-ui,"Segoe UI",sans-serif;color:var(--ink);font-size:8.2pt;line-height:1.3}
+  .page{width:210mm;height:297mm;margin:0 auto;background:var(--paper);padding:8mm 11mm 6mm;display:flex;flex-direction:column;gap:2.2mm;overflow:hidden}
+  header{display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:end;border-bottom:3px solid var(--ink);padding-bottom:3mm}
+  h1{font-size:23pt;line-height:1;letter-spacing:-.01em}
+  .tag{font-size:11pt;margin-top:1.2mm;line-height:1.25}
+  .meta{text-align:right;font-size:8.4pt;color:var(--muted);line-height:1.5}
+  .meta b{color:var(--ink)}
+  .hero{background:var(--rose);border-radius:3mm;padding:2.4mm 4mm}
+  .hero p{font-size:9.2pt;line-height:1.36}
+  .hero .aprende{margin-top:1.2mm;font-size:8.3pt;padding-top:1.2mm;border-top:1px dashed var(--rose-deep)}
+  section{border-top:1.5px solid var(--line);padding-top:1.4mm}
+  h2{font-size:10.2pt;text-transform:uppercase;letter-spacing:.06em;color:var(--rose-deep);margin-bottom:1.3mm;display:flex;gap:2mm;align-items:baseline}
+  h2 .n{display:inline-grid;place-items:center;width:5mm;height:5mm;border-radius:50%;background:var(--ink);color:#fff;font-size:7.6pt;letter-spacing:0;flex:none}
+  p+p{margin-top:1.2mm}
+  ul,ol{list-style:none}
+  li{padding-left:3.6mm;position:relative;margin-top:.6mm}
+  ul li::before{content:"";position:absolute;left:0;top:1.6mm;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--rose-deep)}
+  b{font-weight:700}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 5mm}
+  .prob{display:grid;grid-template-columns:1fr 1fr 44mm;gap:3mm;margin-top:1.4mm}
+  .card{border:1.5px solid var(--line);border-radius:2mm;padding:1.6mm 2.4mm;background:#fff}
+  .card h3{font-size:9.2pt;margin-bottom:.6mm}
+  .stat{background:var(--ink);color:#fff;border-radius:2mm;padding:2mm 2.6mm;display:flex;flex-direction:column;justify-content:center}
+  .stat .big{font-size:17pt;font-weight:700;line-height:1}
+  .stat small{font-size:7pt;opacity:.8;margin-top:1mm;line-height:1.25}
+  .nota{font-size:8pt;color:var(--muted);margin-top:1.2mm}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;margin-top:1mm}
+  .step{background:var(--rose-soft);border-radius:0;padding:1.5mm 2mm;font-size:8pt;line-height:1.25;border-top:3px solid var(--rose-deep)}
+  .step .k{font-weight:700;font-size:8.8pt;display:block;margin-bottom:.6mm}
+  .step .k i{font-style:normal;color:var(--rose-deep);margin-right:1mm}
+  .step.key{background:#fff;border:1.5px solid var(--rose-deep);border-top-width:3px}
+  .result{margin-top:1.2mm;font-size:8.8pt}
+  table{width:100%;border-collapse:collapse;font-size:8.3pt;margin-top:.8mm}
+  th,td{text-align:left;padding:.6mm 1.2mm;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:7.6pt;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:1mm 1.6mm;margin-top:.4mm}
+  .chips span{white-space:nowrap}
+  .wcag{display:inline-block;font-size:7.2pt;font-weight:700;background:var(--ink);color:#fff;border-radius:1mm;padding:0 1.1mm;margin-right:.8mm;vertical-align:1px}
+  .status{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+  .col{border-radius:2mm;padding:1.6mm 2.6mm;border:1.5px solid var(--line)}
+  .col h3{font-size:9.2pt;margin-bottom:.4mm;display:flex;align-items:center;gap:1.6mm}
+  .dot{width:2.8mm;height:2.8mm;border-radius:50%;display:inline-block;border:1.5px solid var(--ink)}
+  .ok .dot{background:#2e9e5b}.lim .dot{background:var(--yellow)}.next .dot{background:var(--rose-deep)}
+  .ok{background:#f1faf4}.lim{background:#fffbe9}.next{background:var(--rose-soft)}
+  .col li{font-size:8pt;margin-top:.3mm}
+  .next ol{counter-reset:n}
+  .next ol li{counter-increment:n;padding-left:4mm}
+  .next ol li::before{content:counter(n) ".";position:absolute;left:0;font-weight:700;color:var(--rose-deep)}
+  footer{display:flex;justify-content:space-between;gap:4mm;font-size:7.4pt;color:var(--muted);border-top:1px solid var(--line);padding-top:1.6mm;margin-top:auto}
+  @media screen and (max-width:700px){
+    .page{width:auto;height:auto;padding:16px}
+    header,.grid,.status,.prob,.steps{grid-template-columns:1fr}
+    .meta{text-align:left}
+  }
+  @media print{html,body{background:none}}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header>
+    <div>
+      <h1>Teclea+</h1>
+      <div class="tag">Que la edad no decida quién puede usar internet solo.</div>
+    </div>
+    <div class="meta">
+      Ejes: <b>Personas mayores · Personas con discapacidad</b><br>
+      Equipo: <b>Skiller</b><br>
+      Extensión para Chrome y Edge
+    </div>
+  </header>
+
+  <div class="hero">
+    <p><b>Teclea+ es una extensión gratuita para Chrome y Edge que adapta cualquier página web a la persona que la usa.</b> Con un formulario breve de 2 pasos se preconfigura según sus necesidades, y desde ahí la acompaña mientras navega: agranda la letra, lee en voz alta y estabiliza el mouse cuando detecta temblor. Hoy está probada en e-commerce real: <b>Falabella, Paris y Ripley</b>.</p>
+    <p class="aprende">Además, con el botón <b>🎓 Aprender</b>, la persona entra a un espacio para practicar a su ritmo (teclado, navegación y compras), porque la autonomía también se construye aprendiendo.</p>
+  </div>
+
+  <section>
+    <h2><span class="n">1</span>Problema: falta de autonomía digital</h2>
+    <p>Hacer trámites o compras por internet ya no es opcional, pero <b>los sitios web asumen buena vista y un pulso firme</b>. Quien no los tiene depende de un familiar para comprar, pagar o simplemente encontrar un botón.</p>
+    <div class="prob">
+      <div class="card">
+        <h3>Personas mayores</h3>
+        Vista cansada y poca experiencia digital: no leen precios ni botones, se pierden entre páginas, no encuentran el carro y no saben cómo volver.
+      </div>
+      <div class="card">
+        <h3>Personas con Parkinson</h3>
+        El temblor hace que el clic caiga en el botón vecino: agregan lo que no querían o, peor, <b>pagan o eliminan sin querer</b>. Muchas dejan de intentarlo.
+      </div>
+      <div class="stat">
+        <span class="big">≈ 30 mil</span>
+        personas viven con Parkinson en Chile
+        <small>1,6 por cada mil habitantes<br>Chana-Cuevas et al., <i>Neuroepidemiology</i> 2021</small>
+      </div>
+    </div>
+    <p class="nota">Aún no cubrimos ceguera total (requiere un lector de pantalla completo) ni a personas que no pueden usar un mouse.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>Solución: así compra Rosa, 72 años, con Parkinson</h2>
+    <div class="steps">
+      <div class="step"><span class="k"><i>1</i>Entra a Ripley</span>Le pregunta: «¿Le gustaría navegar con mayor comodidad?».</div>
+      <div class="step"><span class="k"><i>2</i>Se preconfigura</span>Formulario de 2 pasos: tamaño de letra y lectura en voz alta. Menos de un minuto.</div>
+      <div class="step key"><span class="k"><i>3</i>Su temblor deja de estorbar</span><b>Detecta el temblor solo</b> y estabiliza el puntero: filtra el movimiento involuntario y lleva el clic al botón correcto.</div>
+      <div class="step"><span class="k"><i>4</i>Si se pierde</span>«¿Qué busca?» le marca el carro o el buscador y se lo explica en voz alta.</div>
+      <div class="step"><span class="k"><i>5</i>Antes de pagar</span>Le pide confirmar: un temblor nunca se convierte en un error caro.</div>
+    </div>
+    <p class="result">Mientras navega, la letra está a su medida, los botones y enlaces se marcan y lo que señala se lee en voz alta. <b>Resultado: Rosa termina su compra sola.</b></p>
+  </section>
+
+  <div class="grid">
+    <section>
+      <h2><span class="n">3</span>Beneficio: independencia</h2>
+      <p>Que la persona haga sola lo que hoy delega. Misma tarea, con y sin Teclea+:</p>
+      <table>
+        <tr><td>Tareas sin ayuda</td><td>% que busca, agrega al carro y llega a pagar sola</td></tr>
+        <tr><td>Clics errados</td><td>Clics fuera del objetivo o en el botón vecino</td></tr>
+        <tr><td>Tiempo</td><td>Minutos de la portada al carro</td></tr>
+        <tr><td>Confianza</td><td>Encuesta breve (1 a 5) y si la volvería a usar</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2><span class="n">4</span>Tecnología</h2>
+      <p><b>Extensión Manifest V3</b>, sin servidores, en el navegador que la persona ya usa.</p>
+      <ul>
+        <li><b>Detección de temblor:</b> analiza las oscilaciones del mouse (4–6 Hz, típicas del temblor parkinsoniano).</li>
+        <li><b>Estabilización:</b> filtro One Euro + atracción al botón más cercano, en tiempo real.</li>
+      </ul>
+      <p><b>IA:</b> hoy no la usamos, a propósito: todo funciona sin enviar datos. El siguiente paso es incorporarla para <b>leer la pantalla de forma inteligente</b>, entendiendo la página completa.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">5</span>Accesibilidad (WCAG 2.2)</h2>
+      <div class="chips">
+        <span><span class="wcag">1.4.4</span>Texto hasta 200 %</span>
+        <span><span class="wcag">2.5.8</span>Botones de 48 px o más</span>
+        <span><span class="wcag">2.4.7</span>Foco amarillo visible</span>
+        <span><span class="wcag">1.4.1</span>No solo color: borde y ✓</span>
+        <span><span class="wcag">3.3.4</span>Confirmar antes de pagar</span>
+        <span><span class="wcag">3.1.5</span>Lenguaje simple, todo se escucha</span>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n">6</span>Viabilidad y datos</h2>
+      <ul>
+        <li><b>$0 para la persona</b>, sin cuentas. Operación ≈ $0 al mes (sin servidores); US$5 una vez para publicarla.</li>
+        <li><b>Privacidad:</b> todo queda en el computador. Nunca lee contraseñas ni datos de tarjeta.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section>
+    <h2><span class="n">7</span>Estado y próximos pasos</h2>
+    <div class="status">
+      <div class="col ok">
+        <h3><span class="dot"></span>Funciona</h3>
+        <ul>
+          <li>Formulario, letra, voz, estabilización, confirmación y asistente.</li>
+          <li>Probada en Falabella, Paris y Ripley; 38 pruebas automáticas pasan.</li>
+        </ul>
+      </div>
+      <div class="col lim">
+        <h3><span class="dot"></span>Hoy, de forma limitada</h3>
+        <ul>
+          <li>La voz lee lo que se señala, pero no interpreta la página completa.</li>
+          <li>La guía está afinada para e-commerce.</li>
+        </ul>
+      </div>
+      <div class="col next">
+        <h3><span class="dot"></span>Próximos pasos</h3>
+        <ol>
+          <li>Pruebas con personas mayores y con Parkinson.</li>
+          <li>Publicación en Chrome Web Store.</li>
+          <li>Versión para Android.</li>
+          <li>Lectura de pantalla con IA, para un apoyo completo.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Teclea+ no es un dispositivo médico: el detector de temblor solo activa la ayuda con el mouse.</span>
+    <span>Equipo Skiller · teclea-plus.vercel.app</span>
+  </footer>
+</main>
+</body>
+</html>

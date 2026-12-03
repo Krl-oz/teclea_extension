@@ -1,0 +1,6 @@
+# Cachés de herramientas locales
+.impeccable/hook.cache.json
+demo/.impeccable/
+.claude/settings.local.json
+node_modules/
+__pycache__/
